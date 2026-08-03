@@ -1,4 +1,4 @@
-select distinct d.id ID, d.email EMAIL, d.first_name FIRST_NAME, d.last_name LAST_NAME
+select distinct d.ID, d.EMAIL, d.FIRST_NAME, d.LAST_NAME
 from skillcodes s
 join developers d
 on (d.skill_code & s.code) = s.code
