@@ -10,14 +10,15 @@ with recursive cte_table as (
     join cte_table c 
     on e.parent_id = c.id 
 )
-select count(a.child_id is null) COUNT, a.GENERATION
-from (
-    select c.parent_id, c.id, c.GENERATION, c2.id child_id
-    from cte_table c
-    left join cte_table c2
-    on c.id = c2.parent_id
-    where c2.id is null
-) a
+select 
+    count(*) COUNT
+    , GENERATION
+from cte_table c
+where not exists (
+    select 1
+    from ecoli_data e
+    where e.parent_id = c.id
+)
 group by GENERATION
 order by GENERATION
 ;
